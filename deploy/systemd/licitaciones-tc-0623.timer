@@ -1,0 +1,11 @@
+[Unit]
+Description=Actualizar licitaciones a las 06:23 de Canarias
+
+[Timer]
+OnCalendar=*-*-* 06:23:00 Atlantic/Canary
+AccuracySec=1s
+Persistent=true
+Unit=licitaciones-tc@0623.service
+
+[Install]
+WantedBy=timers.target
