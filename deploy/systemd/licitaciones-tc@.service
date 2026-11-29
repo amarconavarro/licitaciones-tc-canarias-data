@@ -1,0 +1,17 @@
+[Unit]
+Description=Actualizar las licitaciones TC Canarias (%i)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=licitaciones-tc
+DynamicUser=yes
+StateDirectory=licitaciones-tc
+StateDirectoryMode=0700
+LoadCredential=github-deploy-key:/etc/licitaciones-tc/github-deploy-key
+ExecStart=/opt/licitaciones-tc/current/scripts/actualizar-vps.sh %i
+TimeoutStartSec=110min
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
