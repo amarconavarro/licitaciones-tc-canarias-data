@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-El actualizador JAE requiere Python 3 con la base de datos de zonas horarias, Git, Bash, curl y `flock` para la ejecución como servicio. `lxml` se usa en el extractor anterior y sus pruebas. Las pruebas de `test_vps_pipeline.py` pasan una base publicada por un repositorio local de prueba y reproducen ATOM y ZIP preparados. La prueba funciona sin credenciales y sin peticiones a la PCSP.
+El actualizador JAE requiere Python 3 con la base de datos de zonas horarias, Git, OpenSSH, Bash, curl y `flock` para la ejecución como servicio. `lxml` se usa en el extractor anterior y sus pruebas. Las pruebas de `test_vps_pipeline.py` pasan una base publicada por un repositorio local de prueba y reproducen ATOM y ZIP preparados. La prueba funciona sin credenciales y sin peticiones a la PCSP.
 
 ```bash
 STATE_DIRECTORY=/ruta/estado-escribible scripts/actualizar-vps.sh 0623 --replay /ruta/entrada /ruta/prueba.git
@@ -28,6 +28,8 @@ Usa un repositorio bare de prueba con `main` y los dos ficheros JSON de arranque
 ## Operación en OVH
 
 Las unidades de `deploy/systemd/` conservan los horarios de las 06:23 y 08:00 en `Atlantic/Canary`. El servicio toma el mismo bloqueo en ambos horarios, parte de un clon temporal del último `main` y publica los dos JSON de JAE en un único commit mediante un push normal. Un avance concurrente de `main` rechaza el push. El siguiente arranque parte del nuevo `main`.
+
+El servicio usa una deploy key SSH con escritura limitada a este repositorio. La clave privada reside en el VPS y systemd la entrega con `LoadCredential=`. El cliente verifica la clave pública de servidor de GitHub con `deploy/ssh/github_known_hosts`.
 
 GitHub Actions sigue siendo el único escritor programado mientras se verifica la descarga y la publicación desde el VPS. La activación, recuperación, registros y custodia de la credencial se describen en el [manual operativo de vps-admin](https://github.com/amarconavarro/vps-admin/blob/main/docs/LICITACIONES-TC.md).
 

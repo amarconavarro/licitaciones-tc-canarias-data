@@ -10,7 +10,7 @@ case "${1:-}" in
     *) printf 'Uso: %s {0623|0800|manual} [--replay ATOM_Y_ZIP REPOSITORIO_BARE]\n' "$0" >&2; exit 64 ;;
 esac
 
-repository=https://github.com/amarconavarro/licitaciones-tc-canarias-data.git
+repository=git@github.com:amarconavarro/licitaciones-tc-canarias-data.git
 unset LICITACIONES_REPLAY
 if [[ $# == 4 && $2 == --replay ]]; then
     export LICITACIONES_REPLAY
@@ -19,10 +19,12 @@ if [[ $# == 4 && $2 == --replay ]]; then
     test -d "$LICITACIONES_REPLAY"
     test "$(git -C "$repository" rev-parse --is-bare-repository)" = true
 elif [[ $# == 1 ]]; then
-    if [[ ! -s ${CREDENTIALS_DIRECTORY:-/etc/licitaciones-tc}/github-token ]]; then
+    if [[ -z ${CREDENTIALS_DIRECTORY:-} || ! -s $CREDENTIALS_DIRECTORY/github-deploy-key ]]; then
         printf 'Falta la credencial de publicación de GitHub.\n' >&2
         exit 78
     fi
+    unset GIT_SSH_COMMAND
+    export GIT_SSH="$scripts_dir/github-ssh.sh" GIT_SSH_VARIANT=ssh
 else
     exit 64
 fi
@@ -60,11 +62,6 @@ git -c user.name='Licitaciones TC Canarias (VPS)' \
     commit --quiet -m 'Actualizar licitaciones TC desde el VPS'
 
 # Un push normal rechaza cualquier avance concurrente de main.
-if [[ -n ${LICITACIONES_REPLAY:-} ]]; then
-    git push origin HEAD:refs/heads/main
-else
-    GIT_ASKPASS="$scripts_dir/github-askpass.sh" \
-        git -c credential.helper= push origin HEAD:refs/heads/main
-fi
+git push origin HEAD:refs/heads/main
 printf 'Publicado commit %s; resultado de las fuentes: %d.\n' "$(git rev-parse --short HEAD)" "$status"
 exit "$status"
