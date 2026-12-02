@@ -57,6 +57,8 @@ class VpsPipelineTests(unittest.TestCase):
         self.inputs.mkdir()
         self.state_dir = base / "state"
         self.state_dir.mkdir()
+        self.public = base / "public"
+        self.public.mkdir()
         self.git(self.source, "init", "-q", "-b", "main")
         data = self.source / "data"
         data.mkdir()
@@ -84,7 +86,9 @@ class VpsPipelineTests(unittest.TestCase):
     def replay(self, expected):
         proc = subprocess.run(
             [str(ROOT / "scripts/actualizar-vps.sh"), "0623", "--replay", str(self.inputs), str(self.bare)],
-            capture_output=True, text=True, env={**os.environ, "STATE_DIRECTORY": str(self.state_dir)},
+            capture_output=True, text=True,
+            env={**os.environ, "STATE_DIRECTORY": str(self.state_dir),
+                 "LICITACIONES_PUBLIC_DIR": str(self.public)},
             timeout=60,
         )
         self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
@@ -137,6 +141,47 @@ class VpsPipelineTests(unittest.TestCase):
         self.assertEqual(sync[REGULAR]["cursor"], CURSOR)
         self.assertEqual(sync[MINOR]["cursor"], CURSOR)
         self.assertNotIn("lastSuccess", sync[MINOR])
+
+
+    def test_publicacion_local_durante_caida_y_reintento(self):
+        (self.inputs / "0-1.atom").write_bytes(feed(self.exp, "urn:existing"))
+        (self.inputs / "1-1.atom").write_bytes(feed(self.exp, "urn:existing"))
+        self.replay(0)
+
+        outage = self.bare.with_name("off.git")
+        self.bare.rename(outage)
+        (self.inputs / "0-1.atom").write_bytes(feed(self.new_exp, "urn:new"))
+        self.assertIn("Publicación en GitHub pendiente", self.replay(75))
+        live = (self.public / "jae.json").read_text()
+        self.assertIn(self.new_exp, live)
+        self.assertNotIn(self.new_exp, self.git(outage, "show", "main:data/jae.json"))
+        outage.rename(self.bare)
+
+        self.replay(0)
+        self.assertEqual(self.git(self.bare, "show", "main:data/jae.json"), live)
+
+    def test_publicacion_remota_concurrente_se_conserva(self):
+        (self.inputs / "0-1.atom").write_bytes(feed(self.exp, "urn:existing"))
+        (self.inputs / "1-1.atom").write_bytes(feed(self.exp, "urn:existing"))
+        self.replay(0)
+        outage = self.bare.with_name("off.git")
+        self.bare.rename(outage)
+        (self.inputs / "0-1.atom").write_bytes(feed(self.new_exp, "urn:new"))
+        self.replay(75)
+        outage.rename(self.bare)
+
+        concurrent = self.source.parent / "other"
+        self.git(self.source, "clone", "-q", str(self.bare), str(concurrent))
+        sync = concurrent / "data/jae-sync.json"
+        sync.write_text(sync.read_text() + "\n")
+        self.git(concurrent, "add", "data/jae-sync.json")
+        self.git(concurrent, "-c", "user.name=Pruebas", "-c", "user.email=pruebas@example.invalid",
+                 "commit", "-qm", "Actualización concurrente")
+        self.git(concurrent, "push", "-q", "origin", "main")
+        main = self.git(self.bare, "rev-parse", "main")
+        self.assertIn("main cambió los datos en paralelo", self.replay(75))
+        self.assertEqual(self.git(self.bare, "rev-parse", "main"), main)
+        self.assertIn(self.new_exp, (self.public / "jae.json").read_text())
 
 
 if __name__ == "__main__":

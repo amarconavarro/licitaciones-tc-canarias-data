@@ -27,13 +27,11 @@ Usa un repositorio bare de prueba con `main` y los dos ficheros JSON de arranque
 
 ## Operación en OVH
 
-Las unidades de `deploy/systemd/` conservan los horarios de las 06:23 y 08:00 en `Atlantic/Canary`. El servicio toma el mismo bloqueo en ambos horarios, parte de un clon temporal del último `main` y publica los dos JSON de JAE en un único commit mediante un push normal. Un avance concurrente de `main` rechaza el push. El siguiente arranque parte del nuevo `main`.
+Las unidades de `deploy/systemd/` conservan las 06:23 y 08:00 en `Atlantic/Canary`. Ambos turnos usan el mismo bloqueo y clonan `main` una sola vez, al crear el estado persistente. Cada ejecución intenta incorporar avances de GitHub, procesa a partir del último par local de JSON y publica el resultado tanto en el directorio web del VPS como en `main`. El gemelo carga `/data/jae.json` por el mismo origen.
 
-El servicio usa una deploy key SSH con escritura limitada a este repositorio. La clave privada reside en el VPS y systemd la entrega con `LoadCredential=`. El cliente verifica la clave pública de servidor de GitHub con `deploy/ssh/github_known_hosts`.
+Si GitHub no responde, se conserva la publicación local y el commit queda pendiente para el siguiente turno. Un avance remoto de código se integra sin perder los commits de datos. Un cambio concurrente de los datos durante una caída deja ambos historiales intactos para revisión. El push nunca fuerza la rama. El código de salida 75 indica sincronización pendiente. El código 2 indica fallo de al menos una fuente cuando GitHub sí está sincronizado.
 
-GitHub Actions sigue siendo el único escritor programado mientras se verifica la descarga y la publicación desde el VPS. La activación, recuperación, registros y custodia de la credencial se describen en el [manual operativo de vps-admin](https://github.com/amarconavarro/vps-admin/blob/main/docs/LICITACIONES-TC.md).
-
-La PCSP está devolviendo «Request Rejected» a las descargas automáticas. Usa archivos válidos locales para verificar cambios mientras está pendiente la respuesta de la plataforma.
+El servicio usa una deploy key SSH con escritura limitada a este repositorio. La clave privada reside en el VPS y systemd la entrega con `LoadCredential=`. El cliente verifica la clave de servidor con `deploy/ssh/github_known_hosts`. La activación y la reversión se describen en el [manual operativo de vps-admin](https://github.com/amarconavarro/vps-admin/blob/main/docs/LICITACIONES-TC.md).
 
 - [Perfil oficial de contratante](https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=gwHbdMZ49t4%3D)
 - [Datos abiertos de la PCSP](https://contrataciondelestado.es/wps/portal/plataforma/datos_abiertos)

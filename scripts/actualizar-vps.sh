@@ -15,9 +15,11 @@ unset LICITACIONES_REPLAY
 if [[ $# == 4 && $2 == --replay ]]; then
     export LICITACIONES_REPLAY
     LICITACIONES_REPLAY=$(realpath -e -- "$3")
-    repository=$(realpath -e -- "$4")
+    repository=$(realpath -m -- "$4")
     test -d "$LICITACIONES_REPLAY"
-    test "$(git -C "$repository" rev-parse --is-bare-repository)" = true
+    if [[ -e $repository ]]; then
+        test "$(git -C "$repository" rev-parse --is-bare-repository)" = true
+    fi
 elif [[ $# == 1 ]]; then
     if [[ -z ${CREDENTIALS_DIRECTORY:-} || ! -s $CREDENTIALS_DIRECTORY/github-deploy-key ]]; then
         printf 'Falta la credencial de publicación de GitHub.\n' >&2
@@ -37,31 +39,91 @@ if ! flock -w 3300 9; then
     exit 75
 fi
 
+checkout="$STATE_DIRECTORY/repo"
 job=$(mktemp -d "$STATE_DIRECTORY/ejecucion.XXXXXXXX")
-trap 'rm -rf -- "$job"' EXIT
+public_candidate=
+cleanup() {
+    rm -rf -- "$job"
+    if [[ -n $public_candidate ]]; then
+        rm -f -- "$public_candidate"
+    fi
+}
+trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 export TMPDIR="$job"
-git clone --quiet --depth 1 --no-tags --branch main -- "$repository" "$job/repo"
-cd "$job/repo"
+files=(data/jae.json data/jae-sync.json)
+conflict=false
 
+if [[ ! -d $checkout/.git ]]; then
+    timeout 90s git clone --quiet --no-tags --branch main -- "$repository" "$job/bootstrap"
+    mv -T -- "$job/bootstrap" "$checkout"
+fi
+cd "$checkout"
+test "$(git remote get-url origin)" = "$repository"
+git config user.name 'Licitaciones TC Canarias (VPS)'
+git config user.email 'licitaciones-tc-vps@users.noreply.github.com'
+if [[ -d .git/rebase-merge || -d .git/rebase-apply ]]; then
+    git rebase --abort
+fi
+git restore --source=HEAD --staged --worktree -- "${files[@]}"
+
+if timeout 45s git fetch --quiet --no-tags origin main; then
+    if git merge-base --is-ancestor HEAD origin/main; then
+        git merge --ff-only --quiet origin/main
+    elif ! git merge-base --is-ancestor origin/main HEAD; then
+        common=$(git merge-base HEAD origin/main)
+        if git diff --quiet "$common" origin/main -- "${files[@]}"; then
+            if ! git rebase --quiet origin/main; then
+                git rebase --abort
+                conflict=true
+            fi
+        else
+            conflict=true
+        fi
+    fi
+else
+    printf 'GitHub no disponible. Se continúa con el estado local.\n' >&2
+fi
+
+# El procesador puede fallar después de escribir un fichero. Solo se adopta el
+# par completo si devuelve un resultado previsto.
+mkdir -- "$job/data"
+for file in "${files[@]}"; do
+    git show "HEAD:$file" > "$job/$file"
+done
 status=0
-python3 "$scripts_dir/actualizar_jae.py" || status=$?
+(cd "$job" && python3 "$scripts_dir/actualizar_jae.py") || status=$?
 if [[ $status != 0 && $status != 2 ]]; then
     printf 'El procesador terminó antes de completar la validación.\n' >&2
     exit "$status"
 fi
-
-git add -- data/jae.json data/jae-sync.json
-if git diff --cached --quiet; then
-    printf 'Sin cambios de datos ni de puntos de lectura.\n'
-    exit "$status"
+for file in "${files[@]}"; do
+    cp -- "$job/$file" "$file"
+done
+git add -- "${files[@]}"
+if ! git diff --cached --quiet; then
+    git commit --quiet -m 'Actualizar licitaciones TC desde el VPS'
 fi
-git -c user.name='Licitaciones TC Canarias (VPS)' \
-    -c user.email='licitaciones-tc-vps@users.noreply.github.com' \
-    commit --quiet -m 'Actualizar licitaciones TC desde el VPS'
 
-# Un push normal rechaza cualquier avance concurrente de main.
-git push origin HEAD:refs/heads/main
-printf 'Publicado commit %s; resultado de las fuentes: %d.\n' "$(git rev-parse --short HEAD)" "$status"
+if [[ -n ${LICITACIONES_PUBLIC_DIR:-} ]]; then
+    published="$LICITACIONES_PUBLIC_DIR/jae.json"
+    if ! cmp -s -- data/jae.json "$published"; then
+        public_candidate=$(mktemp "$LICITACIONES_PUBLIC_DIR/.jae.XXXXXXXX")
+        install -m 0644 -- data/jae.json "$public_candidate"
+        mv -Tf -- "$public_candidate" "$published"
+        public_candidate=
+    fi
+    printf 'Entrega local preparada.\n'
+fi
+
+if [[ $conflict == true ]]; then
+    printf 'main cambió los datos en paralelo. Se conservan las novedades locales y se requiere reconciliar ambos historiales.\n' >&2
+    exit 75
+fi
+if ! timeout 45s git push origin HEAD:refs/heads/main; then
+    printf 'Publicación en GitHub pendiente; se reintentará en el siguiente turno.\n' >&2
+    exit 75
+fi
+printf 'GitHub sincronizado en %s; resultado de las fuentes: %d.\n' "$(git rev-parse --short HEAD)" "$status"
 exit "$status"

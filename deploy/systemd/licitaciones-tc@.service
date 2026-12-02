@@ -7,6 +7,9 @@ After=network-online.target
 Type=oneshot
 User=licitaciones-tc
 DynamicUser=yes
+SupplementaryGroups=licitaciones-web
+Environment=LICITACIONES_PUBLIC_DIR=/srv/web/static/licitaciones-jaemcana.marconet.es/data
+ReadWritePaths=/srv/web/static/licitaciones-jaemcana.marconet.es/data
 StateDirectory=licitaciones-tc
 StateDirectoryMode=0700
 LoadCredential=github-deploy-key:/etc/licitaciones-tc/github-deploy-key
