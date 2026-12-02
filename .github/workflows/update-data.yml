@@ -1,18 +1,6 @@
 name: Actualizar licitaciones TC
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - ".github/workflows/update-data.yml"
-      - "scripts/actualizar_jae.py"
-      - "tests/test_update_data.py"
-  schedule:
-    - cron: "23 6 * * *"
-      timezone: "Atlantic/Canary"
-    - cron: "0 8 * * *"
-      timezone: "Atlantic/Canary"
   workflow_dispatch:
 
 permissions:
