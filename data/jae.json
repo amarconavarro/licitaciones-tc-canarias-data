@@ -551,6 +551,26 @@
    "id": "2026/ETSAE0814/00004737E#0"
   },
   {
+   "expediente": "2026/ETSAE0814/00004667E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20982895",
+   "actualizado": "2026-11-23T15:48:12.688000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "CG MCANA. UD Música. Adquisición de materiales para la digitalización de la Biblioteca Musical",
+   "importe": 46728.97,
+   "estadoCodigo": "PUB",
+   "estado": "Publicada",
+   "menor": false,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lbB7Vjq28j0adbH3CysQuQ%3D%3D",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00004667E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
    "expediente": "2026/ETSAE0814/00004666E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/20872362",
    "actualizado": "2026-11-09T11:36:09.328000+00:00",
@@ -627,17 +647,32 @@
   {
    "expediente": "2026/ETSAE0814/00004609E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20815668",
-   "actualizado": "2026-11-06T08:28:09.850000+00:00",
+   "actualizado": "2026-11-25T08:25:28.214000+00:00",
    "tipoCodigo": "1",
    "tipo": "Suministros",
    "objeto": "GL II Adquisición de vestuario específico: Botas negras de campaña para formaciones",
    "importe": 51409.28,
-   "estadoCodigo": "PUB",
-   "estado": "Publicada",
+   "estadoCodigo": "ADJ",
+   "estado": "Adjudicada",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=N4jff%2BNQrgX10HRJw8TEnQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "INDUSTRIAL ZAPATERA S.A.",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-24",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "51409.28",
+   "importeAdjudicacionConIVA": "62205.23",
+   "numeroOfertasRecibidas": "1",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00004609E#0"
+   "id": "2026/ETSAE0814/00004609E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Publicada → Adjudicada; Resultado: — → Adjudicado; Adjudicatario: — → INDUSTRIAL ZAPATERA S.A.; Adjudicación: — → 2026-11-24; Adjudicación sin IVA: — → 51409.28; Adjudicación con IVA: — → 62205.23; Ofertas: — → 1"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00004579E",
@@ -804,17 +839,32 @@
   {
    "expediente": "2026/ETSAE0814/00004261E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20958152",
-   "actualizado": "2026-11-18T10:10:33.199000+00:00",
+   "actualizado": "2026-11-27T10:06:01.704000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "USAC PUERTO DEL ROSARIO - Recuperación y mejora de cinco puertas del 2º Escalón",
    "importe": 25414.9,
-   "estadoCodigo": "EV",
-   "estado": "Evaluación",
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Wy7fnB6fIZ6GCFcHcNGIlQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "3",
+   "resultado": "Desierto",
+   "adjudicatario": null,
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-26",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": null,
+   "importeAdjudicacionConIVA": null,
+   "numeroOfertasRecibidas": "0",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00004261E#0"
+   "id": "2026/ETSAE0814/00004261E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Evaluación → Resuelta; Resultado: — → Desierto; Adjudicación: — → 2026-11-26; Ofertas: — → 0"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00004254E",
@@ -966,17 +1016,32 @@
   {
    "expediente": "2026/ETSAE0814/00004056E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20658623",
-   "actualizado": "2026-10-06T12:28:38.253000+00:00",
+   "actualizado": "2026-11-30T16:36:18.079000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "RLM TENERIFE_ Sustitución falso techo plata baja edificio \"A\"",
    "importe": 7871.31,
-   "estadoCodigo": "EV",
-   "estado": "Evaluación",
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=lM7oUo9MaSV%2FR5QFTlaM4A%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "CONSTRUCCIONES Y REFORMAS JHONATHAN GONZÁLEZ SL",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-30",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "0",
+   "importeAdjudicacionConIVA": "0",
+   "numeroOfertasRecibidas": "1",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00004056E#0"
+   "id": "2026/ETSAE0814/00004056E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Evaluación → Resuelta; Resultado: — → Adjudicado; Adjudicatario: — → CONSTRUCCIONES Y REFORMAS JHONATHAN GONZÁLEZ SL; Adjudicación: — → 2026-11-30; Adjudicación sin IVA: — → 0; Adjudicación con IVA: — → 0; Ofertas: — → 1"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00003972E",
@@ -1003,17 +1068,32 @@
   {
    "expediente": "2026/ETSAE0814/00003968E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20622468",
-   "actualizado": "2026-10-30T08:33:20.557000+00:00",
+   "actualizado": "2026-11-30T16:51:56.584000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "RLM TENERIFE_ Reparación por fuga de agua baño habitación 308.",
    "importe": 8364.49,
-   "estadoCodigo": "EV",
-   "estado": "Evaluación",
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=h%2BTGpFcs5HY3vLk2DU2Ddg%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "SOLUTEC SIETE CANARIAS OBRAS SERVICIOS Y MANTENIMIENTOS SL",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-30",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "0",
+   "importeAdjudicacionConIVA": "0",
+   "numeroOfertasRecibidas": "3",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00003968E#0"
+   "id": "2026/ETSAE0814/00003968E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Evaluación → Resuelta; Resultado: — → Adjudicado; Adjudicatario: — → SOLUTEC SIETE CANARIAS OBRAS SERVICIOS Y MANTENIMIENTOS SL; Adjudicación: — → 2026-11-30; Adjudicación sin IVA: — → 0; Adjudicación con IVA: — → 0; Ofertas: — → 3"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00003865E",
@@ -1036,6 +1116,26 @@
    "importeAdjudicacionSinIVA": "5325",
    "objetoLote": null,
    "id": "2026/ETSAE0814/00003865E#0"
+  },
+  {
+   "expediente": "2026/ETSAE0814/00003863E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21009464",
+   "actualizado": "2026-11-24T13:08:55.374000+00:00",
+   "tipoCodigo": "3",
+   "tipo": "Obras",
+   "objeto": "CMT PÁJARA_Mantenimiento y reparacion del vallado perimetral sur",
+   "importe": 12358.15,
+   "estadoCodigo": "EV",
+   "estado": "Evaluación",
+   "menor": false,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=kCcGA2b5Rqu9Hd5zqvq9cg%3D%3D",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00003863E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Nuevo expediente"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00003862E",
@@ -1150,17 +1250,32 @@
   {
    "expediente": "2026/ETSAE0814/00003752E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20957985",
-   "actualizado": "2026-11-18T12:07:12.803000+00:00",
+   "actualizado": "2026-11-27T10:19:14.648000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "USAC PTO. DEL ROSARIO - Subsanación de varias deficiencias en la gasolinera del acuartelamiento.",
    "importe": 8864.83,
-   "estadoCodigo": "EV",
-   "estado": "Evaluación",
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=uAVogpO8xv0eC9GJQOEBkQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "3",
+   "resultado": "Desierto",
+   "adjudicatario": null,
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-27",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": null,
+   "importeAdjudicacionConIVA": null,
+   "numeroOfertasRecibidas": "0",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00003752E#0"
+   "id": "2026/ETSAE0814/00003752E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Evaluación → Resuelta; Resultado: — → Desierto; Adjudicación: — → 2026-11-27; Ofertas: — → 0"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00003714E",
@@ -1316,6 +1431,26 @@
    "importeAdjudicacionSinIVA": null,
    "objetoLote": null,
    "id": "2026/ETSAE0814/00003585E#0"
+  },
+  {
+   "expediente": "2026/ETSAE0814/00003579E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21017843",
+   "actualizado": "2026-11-27T10:30:45.220000+00:00",
+   "tipoCodigo": "3",
+   "tipo": "Obras",
+   "objeto": "USAC RODEOS. Prestación de trabajos de reparación de carreteras: adecuacion y rehabilitacion del firme de los accesos al acuartelamiento.",
+   "importe": 36071.09,
+   "estadoCodigo": "PUB",
+   "estado": "Publicada",
+   "menor": false,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rOZJ0HX3iU8ZDGvgaZEVxQ%3D%3D",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00003579E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Nuevo expediente"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00003567E",
@@ -1762,17 +1897,32 @@
   {
    "expediente": "2026/ETSAE0814/00003026E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20896612",
-   "actualizado": "2026-11-12T15:33:15.868000+00:00",
+   "actualizado": "2026-11-24T09:31:35.437000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "USAC RODEOS. Adecuacion A Normativa Prl. Instalacion De Extractores De Humos En Talleres 2º Eman De Automoviles",
    "importe": 6542.06,
-   "estadoCodigo": "EV",
-   "estado": "Evaluación",
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=itqq7jPiUXkl5NjlNci%2BtA%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "3",
+   "resultado": "Desierto",
+   "adjudicatario": null,
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-20",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": null,
+   "importeAdjudicacionConIVA": null,
+   "numeroOfertasRecibidas": "0",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00003026E#0"
+   "id": "2026/ETSAE0814/00003026E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Evaluación → Resuelta; Resultado: — → Desierto; Adjudicación: — → 2026-11-20; Ofertas: — → 0"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00003021E",
@@ -1873,34 +2023,53 @@
   {
    "expediente": "2026/ETSAE0814/00002956E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20480754",
-   "actualizado": "2026-09-18T13:26:21.582000+00:00",
+   "actualizado": "2026-11-26T07:16:11.742000+00:00",
    "tipoCodigo": "1",
    "tipo": "Suministros",
    "objeto": "adquisición de baterias de arranque para los vehículos fase preparacion OMP de A/I XXVI Irak",
    "importe": 56074.76,
-   "estadoCodigo": "PUB",
-   "estado": "Publicada",
+   "estadoCodigo": "ADJ",
+   "estado": "Adjudicada",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2B51FDl2%2Bt61%2FR5QFTlaM4A%3D%3D",
    "lote": "1",
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "DESARROLLO INGENIERIA MILITAR SL",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-25",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "9813.08",
+   "importeAdjudicacionConIVA": "9813.08",
+   "numeroOfertasRecibidas": "2",
    "objetoLote": "Adquisición de baterías de arranque para los vehículos fase de preparación OMP A/I XXVI IRAK -LOTE 1 Santa Cruz de Tenerife",
-   "id": "2026/ETSAE0814/00002956E#0"
+   "id": "2026/ETSAE0814/00002956E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Publicada → Adjudicada; Resultado: — → Adjudicado; Adjudicatario: — → DESARROLLO INGENIERIA MILITAR SL; Adjudicación: — → 2026-11-25; Adjudicación sin IVA: — → 9813.08; Adjudicación con IVA: — → 9813.08; Ofertas: — → 2"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00002956E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20480754",
-   "actualizado": "2026-09-18T13:26:21.582000+00:00",
+   "actualizado": "2026-11-26T07:16:11.742000+00:00",
    "tipoCodigo": "1",
    "tipo": "Suministros",
    "objeto": "adquisición de baterias de arranque para los vehículos fase preparacion OMP de A/I XXVI Irak",
    "importe": 56074.76,
-   "estadoCodigo": "PUB",
-   "estado": "Publicada",
+   "estadoCodigo": "ADJ",
+   "estado": "Adjudicada",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2B51FDl2%2Bt61%2FR5QFTlaM4A%3D%3D",
    "lote": "2",
    "objetoLote": "Adquisición de baterías de arranque para los vehículos fase de preparación OMP A/I XXVI IRAK -LOTE 2 Las Palmas",
-   "id": "2026/ETSAE0814/00002956E#1"
+   "id": "2026/ETSAE0814/00002956E#1",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Publicada → Adjudicada"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00002951E",
@@ -2081,17 +2250,32 @@
   {
    "expediente": "2026/ETSAE0814/00002846E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20897160",
-   "actualizado": "2026-11-12T09:24:56.975000+00:00",
+   "actualizado": "2026-11-25T09:16:56.627000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "CMT FUERTEVENTURA _ Trabajos de mantenimiento del sistema de protección colectiva en la CVA",
-   "importe": 5950,
-   "estadoCodigo": "EV",
-   "estado": "Evaluación",
+   "importe": 5950.0,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rDLzNfYl7tV4zIRvjBVCSw%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "3",
+   "resultado": "Desierto",
+   "adjudicatario": null,
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-11-24",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": null,
+   "importeAdjudicacionConIVA": null,
+   "numeroOfertasRecibidas": "0",
    "objetoLote": null,
-   "id": "2026/ETSAE0814/00002846E#0"
+   "id": "2026/ETSAE0814/00002846E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-02T05:15:42.578770+00:00",
+    "detalle": "Estado: Evaluación → Resuelta; Resultado: — → Desierto; Adjudicación: — → 2026-11-24; Ofertas: — → 0"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00002845E",
@@ -3759,6 +3943,6 @@
    "id": "2026/ETSAE0814/00000156E#0"
   }
  ],
- "cursor": "2026-11-22T18:56:09.650000+00:00",
- "generatedAt": "2026-12-02T03:06:44.102296+00:00"
+ "cursor": "2026-11-30T19:07:41.554000+00:00",
+ "generatedAt": "2026-12-02T05:15:42.578770+00:00"
 }
