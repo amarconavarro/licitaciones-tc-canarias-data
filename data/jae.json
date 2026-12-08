@@ -61,6 +61,96 @@
    }
   },
   {
+   "expediente": "2026/ETSAE0814/00005917E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21078037",
+   "actualizado": "2026-12-07T12:36:21.778000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "suministro de material de limpieza: diferente material de limpieza para dependencias de  cocina y diferente edificios USBA GAR",
+   "importe": 14485.98,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=6a5mHDOQpgP%2B3JAijKO%2Bkg%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "EXCLUSIVAS ARCAN, S.L.",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-07",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "14485.98",
+   "importeAdjudicacionConIVA": "15500",
+   "numeroOfertasRecibidas": "2",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00005917E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-08T06:23:01.844536+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00005915E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21078049",
+   "actualizado": "2026-12-07T12:31:17.801000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "adquisicion de pines y monedas para la BRICAN XVI",
+   "importe": 14125.0,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=slK6CHkJ9y0QyBAnWzHfCg%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "ALEX Y JAVI",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-07",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "14125",
+   "importeAdjudicacionConIVA": "15113.75",
+   "numeroOfertasRecibidas": "2",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00005915E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-08T06:23:01.844536+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00005843E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21078032",
+   "actualizado": "2026-12-07T12:39:35.039000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "suministro de material de ferreteria: pulverizador eléctrico airless de pintura o  equivalente",
+   "importe": 1588.79,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=cfON46Pll0h%2FP7lJ7Fu0SA%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "COMERCIAL FERRECANA SL.",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-07",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "1588.78",
+   "importeAdjudicacionConIVA": "1699.99",
+   "numeroOfertasRecibidas": "1",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00005843E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-08T06:23:01.844536+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
    "expediente": "2026/ETSAE0814/00005842E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21048489",
    "actualizado": "2026-12-02T15:13:55.973000+00:00",
@@ -4184,5 +4274,5 @@
   }
  ],
  "cursor": "2026-11-30T19:07:41.554000+00:00",
- "generatedAt": "2026-12-05T06:23:01.785245+00:00"
+ "generatedAt": "2026-12-08T06:23:01.844536+00:00"
 }
