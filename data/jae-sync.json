@@ -3,6 +3,7 @@
   "cursor": "2026-11-30T19:07:41.554000+00:00",
   "failures": {
    "2026-12-10": [
+    "0 8 * * *",
     "23 6 * * *"
    ]
   },
@@ -12,7 +13,11 @@
  },
  "sindicacion_1143/contratosMenoresPerfilesContratantes": {
   "cursor": "2026-12-10T01:44:34.420000+00:00",
-  "failures": {},
+  "failures": {
+   "2026-12-10": [
+    "0 8 * * *"
+   ]
+  },
   "zipDay": "2026-11-30",
   "fingerprint": "63d3614ab7d79e4a5c33c4274c5d22b78624bf44924ac5ee61e8d5b5883c8613",
   "lastSuccess": "2026-12-10T06:23:02.183014+00:00"
