@@ -1,16 +1,20 @@
 {
  "sindicacion_643/licitacionesPerfilesContratanteCompleto3": {
   "cursor": "2026-11-30T19:07:41.554000+00:00",
-  "failures": {},
+  "failures": {
+   "2026-12-10": [
+    "23 6 * * *"
+   ]
+  },
   "zipDay": "2026-12-02",
   "fingerprint": "0d0ce1845485665be24db40c32b4637e0a092cd6f509017a0226ad105aadc2b0",
   "lastSuccess": "2026-12-09T08:00:02.050377+00:00"
  },
  "sindicacion_1143/contratosMenoresPerfilesContratantes": {
-  "cursor": "2026-12-08T22:03:18.501000+00:00",
+  "cursor": "2026-12-10T01:44:34.420000+00:00",
   "failures": {},
   "zipDay": "2026-11-30",
-  "fingerprint": "89ac52152387cef8cb3e7650ccc4b16e5e65e53f7b50b94004c3eed195540437",
-  "lastSuccess": "2026-12-09T08:00:02.050377+00:00"
+  "fingerprint": "63d3614ab7d79e4a5c33c4274c5d22b78624bf44924ac5ee61e8d5b5883c8613",
+  "lastSuccess": "2026-12-10T06:23:02.183014+00:00"
  }
 }
