@@ -465,6 +465,36 @@
    }
   },
   {
+   "expediente": "2026/ETSAE0814/00005319E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21102045",
+   "actualizado": "2026-12-11T13:56:04.022000+00:00",
+   "tipoCodigo": "2",
+   "tipo": "Servicios",
+   "objeto": "5.ª SUIGE. Mantenimiento de cubiertas en diversas bases, acuartelamientos y establecimientos del ET en Canarias",
+   "importe": 14189.54,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=uVXLqkAoNkSGCFcHcNGIlQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "MONTAJES E INSTALACIONES CANARIOS, SL",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-10",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "14189.54",
+   "importeAdjudicacionConIVA": "15182.81",
+   "numeroOfertasRecibidas": "1",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00005319E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-12T06:23:01.950559+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
    "expediente": "2026/ETSAE0814/00005316E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21094264",
    "actualizado": "2026-12-10T11:03:58.943000+00:00",
@@ -4484,5 +4514,5 @@
   }
  ],
  "cursor": "2026-11-30T19:07:41.554000+00:00",
- "generatedAt": "2026-12-11T06:23:01.753806+00:00"
+ "generatedAt": "2026-12-12T06:23:01.950559+00:00"
 }
