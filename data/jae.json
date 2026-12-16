@@ -1,6 +1,36 @@
 {
  "data": [
   {
+   "expediente": "2026/ETSAE0814/00006112E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21127097",
+   "actualizado": "2026-12-15T11:23:22.789000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "CGMCANA 2 Contenedores de 20 pies",
+   "importe": 8885.72,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8u53MhGjhQI%2B1TMyIiZmzw%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "ALAYMAR SERVICES & SUPPLIES, S.L.U.",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-10",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "8885.72",
+   "importeAdjudicacionConIVA": "9507.72",
+   "numeroOfertasRecibidas": "1",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006112E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-16T06:23:02.078608+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
    "expediente": "2026/ETSAE0814/00006074E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21067731",
    "actualizado": "2026-12-04T08:13:30.431000+00:00",
@@ -4544,5 +4574,5 @@
   }
  ],
  "cursor": "2026-11-30T19:07:41.554000+00:00",
- "generatedAt": "2026-12-15T06:23:01.996959+00:00"
+ "generatedAt": "2026-12-16T06:23:02.078608+00:00"
 }
