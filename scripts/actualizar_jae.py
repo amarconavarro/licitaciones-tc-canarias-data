@@ -1,4 +1,5 @@
 """Actualiza el índice JAE con los archivos ATOM mensuales de PLACSP."""
+import gzip, shutil, time, zlib
 import collections, datetime as dt, json, math, os, re, subprocess, sys, tempfile, zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -100,52 +101,10 @@ from zoneinfo import ZoneInfo
 NOW=dt.datetime.now(dt.timezone.utc)
 YEAR=NOW.astimezone(ZoneInfo("Atlantic/Canary")).year
 YEARS={y for y in [YEAR-1,YEAR] if y>=2026}
-def download_archive(url, archive):
-    """Download verified byte ranges, or stream once when ranges aren't supported."""
-    from concurrent.futures import ThreadPoolExecutor
-    import shutil
-    from urllib.request import Request, urlopen
-
-    # A strong ETag or a modification date keeps all pieces on the same version.
-    with urlopen(Request(url, method="HEAD"), timeout=45) as response:
-        size=int(response.headers.get("Content-Length") or 0)
-        etag=response.headers.get("ETag", "")
-        version=(etag if etag and not etag.startswith("W/") else response.headers.get("Last-Modified"))
-    if size>2500000000: raise ValueError("ZIP demasiado grande")
-    chunk=8*1024*1024
-    def part(start):
-        end=min(size,start+chunk)-1
-        headers={"Range":f"bytes={start}-{end}", "If-Range":version}
-        dest=archive.with_suffix(f".{start}")
-        for attempt in range(3):
-            try:
-                with urlopen(Request(url,headers=headers),timeout=90) as resp:
-                    if resp.status!=206: return None
-                    if resp.headers.get("Content-Range")!=f"bytes {start}-{end}/{size}":
-                        raise ValueError("Rango ZIP inesperado")
-                    with dest.open("wb") as f: shutil.copyfileobj(resp,f)
-                if dest.stat().st_size!=end-start+1: raise IOError("Descarga incompleta")
-                return dest
-            except OSError:
-                if attempt==2: raise
-    if size>chunk and version:
-        first=part(0)
-        if first:
-            print("Descarga por bloques:",size,"bytes",flush=True)
-            from itertools import chain
-            with archive.open("wb") as dest, ThreadPoolExecutor(max_workers=2) as pool:
-                for path in chain([first], pool.map(part,range(chunk,size,chunk))):
-                    if path is None: raise ValueError("El ZIP cambió durante la descarga")
-                    with path.open("rb") as f: shutil.copyfileobj(f,dest)
-                    path.unlink()
-            return
-    print("Descarga continua:",size,"bytes anunciados",flush=True)
-    subprocess.run(["curl","-fsSL","--proto-redir","=https","--connect-timeout","30","--speed-time","120",
-                    "--speed-limit","1024","--max-filesize","2500000000",
-                    "-o",str(archive),url],check=True)
-
 ATOM="{http://www.w3.org/2005/Atom}"
 SLOTS={"23 6 * * *","0 8 * * *"}
+HOSTS={"contrataciondelsectorpublico.gob.es","contrataciondelestado.es"}
+MAX_PAGE=80_000_000
 
 def reject_html(sample, source):
     prefix = sample[:1024].strip().lower()
@@ -153,95 +112,229 @@ def reject_html(sample, source):
         reason = "Request Rejected" if b"request rejected" in prefix else "página HTML"
         raise ValueError(f"PLACSP devolvió {reason} al descargar {source}")
 
+def event_time(e):
+    if e.tag == ATOM+"entry":
+        if not t(e,ATOM+"id"):
+            raise ValueError("Entrada ATOM sin id")
+        return timestamp(t(e,ATOM+"updated"))
+    if e.tag.endswith("}deleted-entry"):
+        if not e.get("ref"):
+            raise ValueError("Baja ATOM sin referencia")
+        return timestamp(e.attrib["when"])
+
+def validate_page(raw, source):
+    reject_html(raw, source)
+    root = ET.fromstring(raw)
+    if root.tag != ATOM+"feed":
+        raise ValueError(f"{source}: fichero distinto de ATOM")
+    identity = root.find(ATOM+"link[@rel='self']")
+    if identity is not None:
+        declared = Path(urlsplit(identity.get("href", "")).path).name
+        if declared != Path(urlsplit(source).path).name:
+            raise ValueError(f"{source}: página inesperada {declared}")
+    times = [at for e in root if (at := event_time(e)) is not None]
+    if not times:
+        raise ValueError(f"{source}: página ATOM vacía")
+    return root, min(times), max(times)
+
+def download(url, dest, archive=False):
+    # PLACSP reinicia HEAD y puede ignorar Range. GET completo en un provisional.
+    start = time.monotonic()
+    print("GET", url, flush=True)
+    try:
+        subprocess.run([
+            "curl", "-fsSL", "--proto-redir", "=https", "--compressed",
+            "--connect-timeout", "20", "--max-time", "2550" if archive else "420",
+            "--speed-limit", "1024", "--speed-time", "120",
+            "--retry", "1", "--retry-max-time", "45",
+            "--max-filesize", "2500000000" if archive else str(MAX_PAGE),
+            "-o", str(dest), url,
+        ], check=True)
+    finally:
+        print("Fin GET", url, round(time.monotonic()-start, 2), "s",
+              dest.stat().st_size if dest.exists() else 0, "bytes", flush=True)
+
+def validate_archive(path):
+    with path.open("rb") as stream:
+        reject_html(stream.read(1024), path.name)
+    with zipfile.ZipFile(path) as z:
+        names = set()
+        for item in z.infolist():
+            if item.is_dir():
+                continue
+            if item.file_size > MAX_PAGE or item.filename in names:
+                raise ValueError("Miembro ZIP inválido: "+item.filename)
+            raw = z.read(item)  # también comprueba el CRC
+            if item.filename.lower().endswith(".atom"):
+                validate_page(raw, item.filename)
+                names.add(item.filename)
+        if not names:
+            raise ValueError("ZIP sin entradas")
+        print("ZIP validado", path.name, len(names), "páginas", flush=True)
+        return names
+
+def cache_path(index):
+    base = os.environ.get("STATE_DIRECTORY")
+    return Path(base)/"progreso"/str(index) if base else None
+
+class Pages:
+    """Solo las páginas fechadas son reutilizables. La cabecera es mutable."""
+    def __init__(self, index, directory):
+        self.index = index
+        self.feed = FEEDS[index]
+        self.stem = self.feed.split("/")[-1]
+        self.directory = directory
+        directory.mkdir(parents=True, exist_ok=True)
+        self.replay = os.environ.get("LICITACIONES_REPLAY")
+        self.archives = {}
+        self.today = NOW.astimezone(ZoneInfo("Europe/Madrid")).date()
+        for path in sorted(directory.glob("*.zip")):
+            try:
+                with zipfile.ZipFile(path) as z:
+                    self.archives.update(dict.fromkeys(z.namelist(), path))
+            except zipfile.BadZipFile:
+                path.unlink()
+
+    def archive(self, month):
+        # El ZIP abierto se renueva cada día. Los meses cerrados son estables.
+        suffix = self.today.isoformat() if month == self.today.strftime("%Y%m") else "final"
+        path = self.directory/f"{month}-{suffix}.zip"
+        if not path.exists():
+            temp = path.with_suffix(".part")
+            if self.replay:
+                shutil.copyfile(Path(self.replay)/f"{self.index}-{month}.zip", temp)
+            else:
+                download(ROOT+self.feed+"_"+month+".zip", temp, archive=True)
+            names = validate_archive(temp)
+            temp.replace(path)
+        else:
+            with zipfile.ZipFile(path) as z:
+                names = {name for name in z.namelist() if name.endswith(".atom")}
+        self.archives.update(dict.fromkeys(names, path))
+        return names
+
+    def read(self, url, number, mode, overlap):
+        name = Path(urlsplit(url).path).name
+        if mode == "zip" and number == 1:
+            names = self.archive(self.today.strftime("%Y%m"))
+            if name not in names:
+                raise ValueError("ZIP sin primera página")
+        # Tras cruzar el cursor basta confirmar la página anterior por GET.
+        if number > 1 and mode == "zip" and not overlap and name not in self.archives:
+            match = re.fullmatch(re.escape(self.stem)+r"_(\d{6})\d{2}_\d{6}(?:_\d+)?\.atom", name)
+            if not match:
+                raise ValueError("Enlace ZIP no válido: "+name)
+            self.archive(match[1])
+            if name not in self.archives:
+                raise ValueError("Falta página ZIP: "+name)
+        if (number > 1 or mode == "zip") and name in self.archives:
+            path = self.archives[name]
+            try:
+                with zipfile.ZipFile(path) as z:
+                    return z.read(name), path.name
+            except zipfile.BadZipFile:
+                path.unlink(missing_ok=True)
+                raise
+        cache = self.directory/(name+".gz")
+        if number > 1 and cache.exists():
+            try:
+                return gzip.decompress(cache.read_bytes()), "caché"
+            except (OSError, EOFError, zlib.error):
+                cache.unlink()
+        if self.replay:
+            return (Path(self.replay)/f"{self.index}-{number}.atom").read_bytes(), "replay"
+        tmp = self.directory/"pagina.part"
+        download(url, tmp)
+        return tmp.read_bytes(), "GET"
+
+    def save(self, url, raw):
+        cache = self.directory/(Path(urlsplit(url).path).name+".gz")
+        tmp = cache.with_suffix(".part")
+        tmp.write_bytes(gzip.compress(raw, compresslevel=1))
+        tmp.replace(cache)
+
 def collect(index, cursor, fingerprint, mode):
     import hashlib
     updates, deleted = {}, {}
     newest = cursor
     cursor_at = timestamp(cursor)
     feed = FEEDS[index]
-    replay = os.environ.get("LICITACIONES_REPLAY")
 
     def visit(e):
         nonlocal newest
+        instant = event_time(e)
+        if instant is None:
+            return
+        at = instant.isoformat()
         if e.tag == ATOM+"entry":
-            at = stamp(t(e,"{*}updated"))
-            if timestamp(at) >= cursor_at:
+            if instant >= cursor_at:
                 row = parse(e,bool(index))
                 if row and (row["expediente"] not in updates or
                             timestamp(at) > timestamp(updates[row["expediente"]]["actualizado"])):
                     updates[row["expediente"]] = row
         elif e.tag.endswith("}deleted-entry"):
-            at = stamp(e.attrib["when"])
-            if timestamp(at) >= cursor_at:
+            if instant >= cursor_at:
                 ref = e.attrib["ref"]
                 deleted[ref] = max(deleted.get(ref, at), at, key=timestamp)
-        else:
-            return None
         newest = max(newest, at, key=timestamp)
-        return at
 
     digest = ""
-    if mode == "atom":
-        url = ROOT+feed+".atom"
-        seen = set()
-        while url:
+    url = ROOT+feed+".atom"
+    seen = set()
+    overlap = False
+    with tempfile.TemporaryDirectory() as tmp:
+        pages = Pages(index, cache_path(index) or Path(tmp))
+        while True:
             parts = urlsplit(url)
-            if url in seen or parts.scheme!="https" or parts.hostname not in {"contrataciondelsectorpublico.gob.es","contrataciondelestado.es"}:
-                raise ValueError("Paginación ATOM no válida")
-            seen.add(url)
-            if replay:
-                raw = (Path(replay)/f"{index}-{len(seen)}.atom").read_bytes()
-            else:
-                raw = subprocess.check_output([
-                    "curl", "-fsSL", "--proto-redir", "=https", "--compressed",
-                    "--retry", "1", "--retry-max-time", "40", "--connect-timeout", "20",
-                    "--max-time", "150", "--max-filesize", "80000000", url,
-                ])
-            reject_html(raw, url)
-            root = ET.fromstring(raw)
-            if root.tag != ATOM+"feed": raise ValueError("Respuesta distinta de ATOM")
-            if len(seen)==1:
+            name = Path(parts.path).name
+            if (name in seen or parts.scheme != "https" or parts.hostname not in HOSTS
+                    or not parts.path.startswith("/sindicacion/"+feed.split("/")[0]+"/")
+                    or not re.fullmatch(r"[a-zA-Z0-9_-]+\.atom", name)):
+                raise ValueError("Paginación ATOM no válida: "+url)
+            seen.add(name)
+            number = len(seen)
+            start = time.monotonic()
+            print(feed, mode, "página", number, url, flush=True)
+            raw, source = pages.read(url, number, mode, overlap)
+            root, low, high = validate_page(raw, url)
+            overlap = low < cursor_at
+            if number == 1 and mode == "atom":
                 digest = hashlib.sha256(raw).hexdigest()
-                if digest == fingerprint: break
-            times = [at for e in root if (at:=visit(e)) is not None]
-            if not times: raise ValueError("Página ATOM vacía")
-            print(feed,"página",len(seen),min(times, key=timestamp),flush=True)
+                if digest == fingerprint and high <= cursor_at:
+                    print(feed, "cabecera sin cambios", high.isoformat(), flush=True)
+                    break
+            for event in root:
+                visit(event)
             link = root.find(ATOM+"link[@rel='next']")
-            if max(map(timestamp, times)) < cursor_at or link is None: break
-            url = urljoin(url,link.attrib["href"])
-    else:
-        month = dt.date.fromisoformat(cursor[:10]).replace(day=1)
-        with tempfile.TemporaryDirectory() as tmp:
-            while month <= NOW.date():
-                month_id = month.strftime("%Y%m")
-                archive = Path(replay)/f"{index}-{month_id}.zip" if replay else Path(tmp)/"mes.zip"
-                if not replay:
-                    download_archive(ROOT+feed+"_"+month_id+".zip",archive)
-                count = 0
-                with archive.open("rb") as stream:
-                    reject_html(stream.read(1024), archive.name)
-                with zipfile.ZipFile(archive) as z:
-                    for name in z.namelist():
-                        if not name.lower().endswith(".atom"): continue
-                        with z.open(name) as stream:
-                            nodes = ET.iterparse(stream, events=("start", "end"))
-                            _, root = next(nodes)
-                            if root.tag != ATOM+"feed":
-                                raise ValueError("El ZIP contiene un fichero distinto de ATOM")
-                            depth = 1
-                            for event,e in nodes:
-                                if event == "start":
-                                    depth += 1
-                                    continue
-                                depth -= 1
-                                if depth != 1:
-                                    continue
-                                if visit(e) is not None:
-                                    count += 1
-                                root.remove(e)
-                if not count: raise ValueError("ZIP sin entradas")
-                month = (month.replace(day=28)+dt.timedelta(days=4)).replace(day=1)
+            print(source, number, low.isoformat(), high.isoformat(),
+                  round(time.monotonic()-start, 2), "s", flush=True)
+            if high < cursor_at:
+                if number == 1:
+                    raise ValueError("Cabecera anterior al cursor: "+url)
+                break
+            if link is None or not link.get("href"):
+                if low < cursor_at:
+                    break
+                raise ValueError("Intervalo incompleto, falta next en "+url)
+            if number > 1 and source in ("GET", "replay"):
+                pages.save(url, raw)
+            url = urljoin(url, link.attrib["href"])
     return dict(updates=updates,deleted=deleted,cursor=newest,fingerprint=digest)
+
+def run_collector(index, cursor, fingerprint, mode, limit, output):
+    # Al agotar el turno debe terminar también el curl que escribe el provisional.
+    import signal
+    args = [sys.executable, __file__, str(index), cursor, fingerprint, mode, str(output)]
+    with subprocess.Popen(args, start_new_session=True) as process:
+        try:
+            status = process.wait(timeout=limit)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid, signal.SIGKILL)
+            raise
+        if status:
+            raise subprocess.CalledProcessError(status, args)
+    return json.loads(output.read_text())
+
 
 def run():
     from concurrent.futures import ThreadPoolExecutor
@@ -261,14 +354,15 @@ def run():
         cursor=previous.get("cursor",stamp(doc["cursor"]))
         failures=dict(previous.get("failures",{}))
         recovery=any(day<today and SLOTS.issubset(slots) for day,slots in failures.items())
+        limits = {"atom": 1800, "zip": 2700} if cache_path(index) else {"atom": 600, "zip": 2100}
         for mode in (["atom","zip"] if recovery and previous.get("zipDay")!=today else ["atom"]):
             if mode=="zip": previous={**previous,"zipDay":today}
             try:
                 with tempfile.TemporaryDirectory() as tmp:
                     output=Path(tmp)/"result.json"
-                    subprocess.run([sys.executable,__file__,str(index),cursor,previous.get("fingerprint",""),mode,str(output)],timeout=2100 if mode=="zip" else 600,check=True)
-                    result=json.loads(output.read_text())
-                return {**previous,"cursor":result["cursor"],"fingerprint":result["fingerprint"],"failures":{},"lastSuccess":NOW.isoformat()},result
+                    result = run_collector(index, cursor, previous.get("fingerprint",""),
+                                           mode, limits[mode], output)
+                return {**previous,"cursor":result["cursor"],"fingerprint":result["fingerprint"],"failures":{},"lastSuccess":dt.datetime.now(dt.timezone.utc).isoformat()},result
             except (OSError,ValueError,subprocess.SubprocessError) as exc:
                 print(feed,mode,"falló:",exc,flush=True)
         if slot in SLOTS:
@@ -277,12 +371,14 @@ def run():
 
     updates,deleted={},{}
     failed=False
+    completed=set()
     with ThreadPoolExecutor(max_workers=len(FEEDS)) as pool:
         for feed,(checkpoint,result) in zip(FEEDS,pool.map(fetch,range(len(FEEDS)))):
             state[feed]=checkpoint
             if result is None:
                 failed=True
                 continue
+            completed.add(feed)
             for exp,row in result["updates"].items():
                 if exp not in updates or timestamp(row["actualizado"]) > timestamp(updates[exp]["actualizado"]):
                     updates[exp] = row
@@ -334,6 +430,10 @@ def run():
         put(path,candidate)
     print("Expedientes:",len({x["expediente"] for x in data}),"filas:",len(data))
     put(state_path,state)
+    for index, feed in enumerate(FEEDS):
+        cache = cache_path(index)
+        if cache and cache.exists() and feed in completed:
+            Path(f"completa-{index}").touch()
     if failed: raise SystemExit(2)
 
 if __name__=="__main__":

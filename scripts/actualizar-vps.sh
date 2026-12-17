@@ -34,7 +34,7 @@ fi
 : "${STATE_DIRECTORY:?Indica un directorio de estado escribible}"
 export GIT_TERMINAL_PROMPT=0 LC_ALL=C.UTF-8
 exec 9>"$STATE_DIRECTORY/publicacion.lock"
-if ! flock -w 3300 9; then
+if ! flock -w 1800 9; then
     printf 'Otra ejecución mantiene el bloqueo.\n' >&2
     exit 75
 fi
@@ -106,14 +106,23 @@ if ! git diff --cached --quiet; then
     git commit --quiet -m 'Actualizar licitaciones TC desde el VPS'
 fi
 
-if [[ -n ${LICITACIONES_PUBLIC_DIR:-} ]]; then
-    published="$LICITACIONES_PUBLIC_DIR/jae.json"
-    if ! cmp -s -- data/jae.json "$published"; then
-        public_candidate=$(mktemp "$LICITACIONES_PUBLIC_DIR/.jae.XXXXXXXX")
-        install -m 0644 -- data/jae.json "$public_candidate"
-        mv -Tf -- "$public_candidate" "$published"
-        public_candidate=
+# El progreso se retira solo después de confirmar el par en el Git local.
+for index in 0 1; do
+    if [[ -f "$job/completa-$index" ]]; then
+        rm -rf -- "$STATE_DIRECTORY/progreso/$index"
     fi
+done
+
+if [[ -n ${LICITACIONES_PUBLIC_DIR:-} ]]; then
+    for file in "${files[@]}"; do
+        published="$LICITACIONES_PUBLIC_DIR/${file##*/}"
+        if ! cmp -s -- "$file" "$published"; then
+            public_candidate=$(mktemp "$LICITACIONES_PUBLIC_DIR/.jae.XXXXXXXX")
+            install -m 0644 -- "$file" "$public_candidate"
+            mv -Tf -- "$public_candidate" "$published"
+            public_candidate=
+        fi
+    done
     printf 'Entrega local preparada.\n'
 fi
 

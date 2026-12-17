@@ -39,6 +39,9 @@ def feed(expediente, atom_id, org="Jefatura de Asuntos Económicos del Mando de 
     folder = root.find("{*}entry/{*}ContractFolderStatus")
     folder.find("{*}ContractFolderID").text = expediente
     folder.find("{*}LocatedContractingParty/{*}Party/{*}PartyName/{*}Name").text = org
+    # La última página acredita el cruce del cursor, también en las pruebas.
+    ET.SubElement(root, "{http://purl.org/atompub/tombstones/1.0}deleted-entry",
+                  ref="urn:anterior", when=f"{YESTERDAY}T00:00:00Z")
     return ET.tostring(root, encoding="utf-8")
 
 
@@ -102,7 +105,7 @@ class VpsPipelineTests(unittest.TestCase):
         (self.inputs / "0-2.atom").write_bytes(feed(self.exp, "urn:existing"))
         (self.inputs / "1-1.atom").write_text("<html>Request Rejected</html>")
         with zipfile.ZipFile(self.inputs / f"1-{TODAY:%Y%m}.zip", "w") as archive:
-            archive.writestr("mes.atom", feed(self.new_exp, "urn:new"))
+            archive.writestr(MINOR.split("/")[-1]+".atom", feed(self.new_exp, "urn:new"))
 
         log = self.replay(0)
         self.assertIn("Request Rejected", log)
@@ -182,6 +185,71 @@ class VpsPipelineTests(unittest.TestCase):
         self.assertIn("main cambió los datos en paralelo", self.replay(75))
         self.assertEqual(self.git(self.bare, "rev-parse", "main"), main)
         self.assertIn(self.new_exp, (self.public / "jae.json").read_text())
+
+
+    def test_interrupcion_reanuda_sin_publicar_parcial_ni_duplicar(self):
+        def pagina(numero, exp, ref, siguiente=None):
+            root = ET.fromstring(feed(exp, ref))
+            if siguiente:
+                ET.SubElement(root, "{http://www.w3.org/2005/Atom}link",
+                              rel="next", href=siguiente)
+            (self.inputs / f"0-{numero}.atom").write_bytes(ET.tostring(root))
+
+        pagina(1, self.new_exp, "urn:new", "page-2.atom")
+        pagina(2, self.exp, "urn:existing", "page-3.atom")
+        (self.inputs / "0-3.atom").write_bytes(b"<feed")
+        (self.inputs / "1-1.atom").write_bytes(feed("other", "urn:other", "Otro"))
+        self.assertIn("ParseError", self.replay(2))
+        sync = json.loads((self.public / "jae-sync.json").read_text())
+        self.assertEqual(sync[REGULAR]["cursor"], CURSOR)
+        self.assertNotIn("fingerprint", sync[REGULAR])
+        self.assertEqual(sync[MINOR]["cursor"], UPDATED)
+        self.assertEqual((self.public / "jae.json").read_text(), self.seed_data)
+        self.assertEqual(self.git(self.bare, "show", "main:data/jae.json"), self.seed_data)
+        self.assertTrue((self.state_dir / "progreso/0/page-2.atom.gz").exists())
+
+        pagina(3, f"{TODAY.year}/TEST/LAST", "urn:last")
+        (self.inputs / "0-2.atom").rename(self.inputs / "saved")
+        self.assertIn("caché", self.replay(0))
+        result = json.loads((self.public / "jae.json").read_text())
+        sync = json.loads((self.public / "jae-sync.json").read_text())
+        self.assertEqual(sync[REGULAR]["cursor"], UPDATED)
+        self.assertEqual(sync[REGULAR]["failures"], {})
+        self.assertEqual(len(result["data"]), len(self.base_doc["data"]) + 2)
+        self.assertEqual(len({r["id"] for r in result["data"]}), len(result["data"]))
+        self.assertFalse((self.state_dir / "progreso/0").exists())
+        # Forzar el recorrido aunque el contenido sea idéntico.
+        (self.inputs / "saved").rename(self.inputs / "0-2.atom")
+        with (self.inputs / "0-1.atom").open("ab") as page:
+            page.write(b"\n")
+        self.replay(0)
+        self.assertEqual(json.loads((self.public / "jae.json").read_text()), result)
+
+    def test_zip_truncado_y_pagina_sin_solape_no_avanzan(self):
+        page = ET.fromstring(feed(self.new_exp, "urn:new"))
+        page.remove(page.find("{*}deleted-entry"))
+        (self.inputs / "0-1.atom").write_bytes(ET.tostring(page))
+        (self.inputs / "1-1.atom").write_text("<html>Request Rejected</html>")
+        path = self.inputs / f"1-{TODAY:%Y%m}.zip"
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr(MINOR.split("/")[-1]+".atom", feed(self.new_exp, "urn:new"))
+        path.write_bytes(path.read_bytes()[:-20])
+        log = self.replay(2)
+        self.assertIn("BadZipFile", log)
+        self.assertIn("falta next", log)
+        self.assertEqual((self.public / "jae.json").read_text(), self.seed_data)
+        self.assertFalse(list((self.state_dir / "progreso").rglob("*.zip")))
+
+    def test_baja_oficial_durante_recuperacion(self):
+        page = ET.fromstring(feed(self.new_exp, "urn:new"))
+        ET.SubElement(page, "{http://purl.org/atompub/tombstones/1.0}deleted-entry",
+                      ref="urn:existing", when=UPDATED)
+        (self.inputs / "0-1.atom").write_bytes(ET.tostring(page))
+        (self.inputs / "1-1.atom").write_bytes(feed("other", "urn:other", "Otro"))
+        self.replay(0)
+        data = json.loads((self.public / "jae.json").read_text())["data"]
+        self.assertFalse(any(row["atomId"] == "urn:existing" for row in data))
+        self.assertEqual(len(data), len(self.base_doc["data"]))
 
 
 if __name__ == "__main__":

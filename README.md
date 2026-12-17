@@ -35,3 +35,11 @@ El servicio usa una deploy key SSH con escritura limitada a este repositorio. La
 
 - [Perfil oficial de contratante](https://contrataciondelestado.es/wps/poc?uri=deeplink:perfilContratante&idBp=gwHbdMZ49t4%3D)
 - [Datos abiertos de la PCSP](https://contrataciondelestado.es/wps/portal/plataforma/datos_abiertos)
+
+## Reanudación en el VPS
+
+El servicio guarda progreso provisional en `$STATE_DIRECTORY/progreso/{0,1}` (ordinarias y menores). Cada intento lee la cabecera en vivo. Solo reutiliza páginas fechadas de la cadena `next` y ZIP validados. Un fichero `.part` nunca es una fuente válida. El ZIP se pide por GET, sin depender de HEAD ni del soporte de rangos. Se valida el directorio, cada CRC y cada XML antes del renombre. Se empieza por el mes abierto y se piden meses anteriores cuando los enlaces lo requieren. Tras cruzar el cursor se confirma el solape con la página precedente. El servicio descarta la caché de una fuente completada después de confirmar el par de JSON en Git local.
+
+Se registran URL, tiempo, tamaño y extremos de página. El límite por GET ATOM es 420 s. En el VPS los presupuestos son 1.800 s por recorrido y 2.700 s para la alternativa ZIP, en paralelo entre fuentes. Con hasta 1.800 s de espera de bloqueo quedan 300 s de los 6.600 s de systemd para Git y publicación. La contingencia manual sin directorio persistente mantiene los límites de 600 y 2.100 s.
+
+El gemelo sirve también `data/jae-sync.json`. Ambas webs presentan `lastSuccess` y `cursor` por fuente, con las fechas en `Atlantic/Canary` y los turnos fallidos desde el último éxito. Una consulta sin novedades puede cambiar la sincronización sin modificar `jae.json`.
