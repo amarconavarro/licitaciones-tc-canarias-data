@@ -3,7 +3,7 @@
   {
    "expediente": "2026/ETSAE0814/0006263E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21142591",
-   "actualizado": "2026-12-16T08:44:54.524000+00:00",
+   "actualizado": "2026-12-17T08:58:17.200000+00:00",
    "tipoCodigo": "1",
    "tipo": "Suministros",
    "objeto": "USAC ROSARIO Suministro de carros bandejeros para uso en comedor",
@@ -17,7 +17,7 @@
    "resultado": "Adjudicado",
    "adjudicatario": "COMERCIAL DOAL S.L.",
    "fechaFormalizacion": null,
-   "fechaAcuerdoAdjudicacion": "2026-12-14",
+   "fechaAcuerdoAdjudicacion": "2026-12-16",
    "fechaEntradaVigor": null,
    "importeAdjudicacionSinIVA": "3800",
    "importeAdjudicacionConIVA": "4066",
@@ -25,8 +25,68 @@
    "objetoLote": null,
    "id": "2026/ETSAE0814/0006263E#0",
    "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-18T06:23:02.122901+00:00",
+    "detalle": "Adjudicación: 2026-12-14 → 2026-12-16"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00006419E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21149316",
+   "actualizado": "2026-12-17T12:36:13.783000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "RI 49_Suministro de material deportivo",
+   "importe": 1869.16,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rrPieY4xCG%2FkY6rls5tG9A%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "G.L.A SPORTS DISTRIBUCIONES, S.L",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-17",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "0",
+   "importeAdjudicacionConIVA": "0",
+   "numeroOfertasRecibidas": "3",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006419E#0",
+   "marca": {
     "tipo": "Nuevo",
-    "fecha": "2026-12-17T06:23:02.010661+00:00",
+    "fecha": "2026-12-18T06:23:02.122901+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00006266E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21148971",
+   "actualizado": "2026-12-17T13:27:33.050000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "RIL 9_Suministro de material de limpieza vehículos: Suministro de hidrolimpiadoras destinadas a la limpieza de los vehículos de la UCO.",
+   "importe": 4670.15,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=04b2R6ZvwcvVGIpKDxgsAQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "BRICOLAJE MARCIAL GONZALEZ, S.L.",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-11",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "4670.15",
+   "importeAdjudicacionConIVA": "4992.2",
+   "numeroOfertasRecibidas": "3",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006266E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-18T06:23:02.122901+00:00",
     "detalle": "Nuevo expediente"
    }
   },
@@ -4965,5 +5025,5 @@
   }
  ],
  "cursor": "2026-12-14T19:09:30.324000+00:00",
- "generatedAt": "2026-12-17T10:29:40.281534+00:00"
+ "generatedAt": "2026-12-18T06:23:02.122901+00:00"
 }
