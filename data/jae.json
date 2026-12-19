@@ -91,6 +91,36 @@
    }
   },
   {
+   "expediente": "2026/ETSAE0814/00006243E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21160630",
+   "actualizado": "2026-12-18T09:45:50.775000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "5ª SUIGE_Suministro de mobiliario: mesas y sillas de comedor (El Hierro)",
+   "importe": 2756.03,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=atTRvmpy1KGcTfjQf3USOg%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "PINO S.L. SUMINISTROS PARA HOSTELERÍA",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-10",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "2756.03",
+   "importeAdjudicacionConIVA": "2948.95",
+   "numeroOfertasRecibidas": "1",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006243E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-19T06:23:02.069081+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
    "expediente": "2026/ETSAE0814/00006112E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21127097",
    "actualizado": "2026-12-15T11:23:22.789000+00:00",
@@ -5025,5 +5055,5 @@
   }
  ],
  "cursor": "2026-12-14T19:09:30.324000+00:00",
- "generatedAt": "2026-12-18T06:23:02.122901+00:00"
+ "generatedAt": "2026-12-19T06:23:02.069081+00:00"
 }
