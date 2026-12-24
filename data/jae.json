@@ -121,6 +121,66 @@
    }
   },
   {
+   "expediente": "2026/ETSAE0814/00006225E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21201952",
+   "actualizado": "2026-12-23T08:46:13.877000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "SUIGE 5. Suministro de material de limpieza en la provincia de Las Palmas de Gran Canaria",
+   "importe": 14018.68,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=gWeZLrYlf%2F7zAq95uGTrDQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "EXLUSIVAS ARCAN S.L",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-22",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "14018.68",
+   "importeAdjudicacionConIVA": "14999.99",
+   "numeroOfertasRecibidas": "1",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006225E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-24T06:23:02.152916+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00006171E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21202009",
+   "actualizado": "2026-12-23T08:31:31.322000+00:00",
+   "tipoCodigo": "1",
+   "tipo": "Suministros",
+   "objeto": "SUIGE 5. Suministro de material de limpieza en la provincia de Santa Cruz de Tenerife",
+   "importe": 14018.68,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=PDqdibAH%2B7X10HRJw8TEnQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "EXLUSIVAS ARCAN S.L",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-22",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "14018.68",
+   "importeAdjudicacionConIVA": "14999.99",
+   "numeroOfertasRecibidas": "2",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006171E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-24T06:23:02.152916+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
    "expediente": "2026/ETSAE0814/00006112E",
    "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21127097",
    "actualizado": "2026-12-15T11:23:22.789000+00:00",
@@ -177,6 +237,66 @@
    "marca": {
     "tipo": "Nuevo",
     "fecha": "2026-12-05T06:23:01.785245+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00006068E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21201828",
+   "actualizado": "2026-12-23T09:18:29.008000+00:00",
+   "tipoCodigo": "2",
+   "tipo": "Servicios",
+   "objeto": "SUIGE 5 (CM) Mantenimiento de la infraestructura de la RLM Breña Baja",
+   "importe": 5116.06,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=COtDfyvDHBtVq4S9zvaQpQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "GONZÁLEZ GONZÁLEZ, ISIDRO JOSÉ",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-21",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "5116.06",
+   "importeAdjudicacionConIVA": "5474.18",
+   "numeroOfertasRecibidas": "1",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006068E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-24T06:23:02.152916+00:00",
+    "detalle": "Nuevo expediente"
+   }
+  },
+  {
+   "expediente": "2026/ETSAE0814/00006065E",
+   "atomId": "https://contrataciondelestado.es/sindicacion/datosAbiertosMenores/21200641",
+   "actualizado": "2026-12-23T13:03:37.265000+00:00",
+   "tipoCodigo": "2",
+   "tipo": "Servicios",
+   "objeto": "SUIGE 5 (CM) Mantenimiento de la infraestructura de la RLM Las Palmas de Gran Canaria",
+   "importe": 6990.0,
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
+   "menor": true,
+   "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ULvCl0snvx%2FECtSnloz%2BZQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
+   "adjudicatario": "VICTOR MANUEL DIAZ DIEPA",
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-23",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": "6990",
+   "importeAdjudicacionConIVA": "7479.3",
+   "numeroOfertasRecibidas": "2",
+   "objetoLote": null,
+   "id": "2026/ETSAE0814/00006065E#0",
+   "marca": {
+    "tipo": "Nuevo",
+    "fecha": "2026-12-24T06:23:02.152916+00:00",
     "detalle": "Nuevo expediente"
    }
   },
@@ -5055,5 +5175,5 @@
   }
  ],
  "cursor": "2026-12-14T19:09:30.324000+00:00",
- "generatedAt": "2026-12-19T06:23:02.069081+00:00"
+ "generatedAt": "2026-12-24T06:23:02.152916+00:00"
 }
