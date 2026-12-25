@@ -2415,21 +2415,31 @@
   {
    "expediente": "2026/ETSAE0814/00003579E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/21017843",
-   "actualizado": "2026-11-27T10:30:45.220000+00:00",
+   "actualizado": "2026-12-21T08:29:10.156000+00:00",
    "tipoCodigo": "3",
    "tipo": "Obras",
    "objeto": "USAC RODEOS. Prestación de trabajos de reparación de carreteras: adecuacion y rehabilitacion del firme de los accesos al acuartelamiento.",
    "importe": 36071.09,
-   "estadoCodigo": "PUB",
-   "estado": "Publicada",
+   "estadoCodigo": "RES",
+   "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=rOZJ0HX3iU8ZDGvgaZEVxQ%3D%3D",
+   "lote": null,
+   "resultadoCodigo": "3",
+   "resultado": "Desierto",
+   "adjudicatario": null,
+   "fechaFormalizacion": null,
+   "fechaAcuerdoAdjudicacion": "2026-12-17",
+   "fechaEntradaVigor": null,
+   "importeAdjudicacionSinIVA": null,
+   "importeAdjudicacionConIVA": null,
+   "numeroOfertasRecibidas": "0",
    "objetoLote": null,
    "id": "2026/ETSAE0814/00003579E#0",
    "marca": {
-    "tipo": "Nuevo",
-    "fecha": "2026-12-02T05:15:42.578770+00:00",
-    "detalle": "Nuevo expediente"
+    "tipo": "Actualizado",
+    "fecha": "2026-12-25T06:23:02.083466+00:00",
+    "detalle": "Estado: Publicada → Resuelta; Resultado: — → Desierto; Adjudicación: — → 2026-12-17; Ofertas: — → 0"
    }
   },
   {
@@ -3816,11 +3826,11 @@
   {
    "expediente": "2026/ETSAE0814/00002290E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20232760",
-   "actualizado": "2026-10-07T09:33:20.148000+00:00",
+   "actualizado": "2026-12-21T09:43:13.422000+00:00",
    "tipoCodigo": "2",
    "tipo": "Servicios",
    "objeto": "C.GBRICAN XVI. Servicio de montaje de WC normalizados para el almacenamiento  y recogida de aguas residuales en los CTM autorizados de la provincia de Las Palmas y de Santa Cruz de Tenerife",
-   "importe": 60000,
+   "importe": 60000.0,
    "estadoCodigo": "RES",
    "estado": "Resuelta",
    "menor": false,
@@ -3831,31 +3841,47 @@
    "adjudicatario": "MAQUINAS OPEIN SLU",
    "fechaFormalizacion": "2026-10-06",
    "fechaAcuerdoAdjudicacion": "2026-10-05",
+   "fechaEntradaVigor": null,
    "importeAdjudicacionSinIVA": "15000",
+   "importeAdjudicacionConIVA": "15000",
+   "numeroOfertasRecibidas": "1",
    "objetoLote": "CG BRICAN XVI servicio de montaje wc para el almacenamiento y recogida de aguas residuales lote 1",
-   "id": "2026/ETSAE0814/00002290E#0"
+   "id": "2026/ETSAE0814/00002290E#0",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-25T06:23:02.083466+00:00",
+    "detalle": "Adjudicación con IVA: — → 15000; Ofertas: — → 1"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00002290E",
    "atomId": "https://contrataciondelestado.es/sindicacion/licitacionesPerfilContratante/20232760",
-   "actualizado": "2026-10-07T09:33:20.148000+00:00",
+   "actualizado": "2026-12-21T09:43:13.422000+00:00",
    "tipoCodigo": "2",
    "tipo": "Servicios",
    "objeto": "C.GBRICAN XVI. Servicio de montaje de WC normalizados para el almacenamiento  y recogida de aguas residuales en los CTM autorizados de la provincia de Las Palmas y de Santa Cruz de Tenerife",
-   "importe": 60000,
+   "importe": 60000.0,
    "estadoCodigo": "RES",
    "estado": "Resuelta",
    "menor": false,
    "enlace": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qHfgviRj1AO2gkLQ8TeYKA%3D%3D",
    "lote": "2",
-   "resultadoCodigo": "9",
-   "resultado": "Formalizado",
+   "resultadoCodigo": "8",
+   "resultado": "Adjudicado",
    "adjudicatario": "MAQUINAS OPEIN SLU",
    "fechaFormalizacion": "2026-10-06",
    "fechaAcuerdoAdjudicacion": "2026-10-05",
+   "fechaEntradaVigor": null,
    "importeAdjudicacionSinIVA": "45000",
+   "importeAdjudicacionConIVA": "48150",
+   "numeroOfertasRecibidas": "1",
    "objetoLote": "CG BRICAN XVI servicio de montaje wc para el almacenamiento y recogida de aguas residuales lote 2",
-   "id": "2026/ETSAE0814/00002290E#1"
+   "id": "2026/ETSAE0814/00002290E#1",
+   "marca": {
+    "tipo": "Actualizado",
+    "fecha": "2026-12-25T06:23:02.083466+00:00",
+    "detalle": "Resultado: Formalizado → Adjudicado; Adjudicación con IVA: — → 48150; Ofertas: — → 1"
+   }
   },
   {
    "expediente": "2026/ETSAE0814/00002256E",
@@ -5174,6 +5200,6 @@
    }
   }
  ],
- "cursor": "2026-12-14T19:09:30.324000+00:00",
- "generatedAt": "2026-12-24T06:23:02.152916+00:00"
+ "cursor": "2026-12-24T18:59:25.909000+00:00",
+ "generatedAt": "2026-12-25T06:23:02.083466+00:00"
 }
