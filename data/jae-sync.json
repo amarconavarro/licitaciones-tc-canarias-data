@@ -4,13 +4,13 @@
   "failures": {},
   "zipDay": "2026-12-24",
   "fingerprint": "0fd906a29c507ee8feccf00aa15a90b166887aa9b9051465b1c4cde55e9ffb50",
-  "lastSuccess": "2027-01-01T06:23:51.111566+00:00"
+  "lastSuccess": "2027-01-01T08:00:05.726907+00:00"
  },
  "sindicacion_1143/contratosMenoresPerfilesContratantes": {
   "cursor": "2026-12-31T19:00:34.563000+00:00",
   "failures": {},
   "zipDay": "2026-11-30",
   "fingerprint": "b5b41b639e8574840348fa7f0d5a5ceb35199af5fdc7d59c2728d38b817d3909",
-  "lastSuccess": "2027-01-01T06:23:27.553970+00:00"
+  "lastSuccess": "2027-01-01T08:00:09.893201+00:00"
  }
 }
